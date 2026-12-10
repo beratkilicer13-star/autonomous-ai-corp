@@ -67,6 +67,22 @@ button{border:1px solid #38577e;background:#1a3454;color:#eaf3ff;border-radius:1
 <div class="report" id="marketingReport" aria-live="polite">Pazarlama planı henüz oluşturulmadı.</div>
 <div class="small">Bu araç örnek metin ve plan hazırlar; sosyal medyada otomatik paylaşım yapmaz, kimseye mesaj göndermez.</div>
 </section>
+
+<section class="card" style="margin-top:14px">
+<h2>AI Finans Yöneticisi · Bütçe stüdyosu</h2>
+<p>Ücretsiz prototip için tahmini giderleri ve varsayımsal gelir senaryosunu hesapla.</p>
+<label class="small" for="financeHosting">Aylık barındırma / alan adı gideri (TL)</label>
+<input id="financeHosting" type="number" min="0" step="1" value="0" style="display:block;width:100%;margin:6px 0 12px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b1423;color:var(--text)">
+<label class="small" for="financeTools">Aylık araç gideri (TL)</label>
+<input id="financeTools" type="number" min="0" step="1" value="0" style="display:block;width:100%;margin:6px 0 12px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b1423;color:var(--text)">
+<label class="small" for="financeOther">Diğer tahmini giderler (TL)</label>
+<input id="financeOther" type="number" min="0" step="1" value="0" style="display:block;width:100%;margin:6px 0 12px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b1423;color:var(--text)">
+<label class="small" for="financeRevenue">Varsayımsal aylık gelir (TL)</label>
+<input id="financeRevenue" type="number" min="0" step="1" value="0" style="display:block;width:100%;margin:6px 0 12px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b1423;color:var(--text)">
+<button id="financeBtn">Bütçe hesabı oluştur</button>
+<div class="report" id="financeReport" aria-live="polite">Bütçe henüz hesaplanmadı.</div>
+<div class="small">Bu araç yalnızca girilen rakamlarla örnek hesap yapar. Gelir garantisi, yatırım tavsiyesi veya gerçek para işlemi değildir. Herhangi bir harcama yapmadan önce bir yetişkinle değerlendirilmelidir.</div>
+</section>
 <div class="note"><strong>Şeffaflık:</strong> Bu panel şu anda kural tabanlı bir CEO yardımcı prototipidir; kendi başına düşünen veya internette araştırma yapan bir AI değildir. Görevler bu tarayıcıda saklanır. Para harcama, hesap açma, mesaj gönderme ve içerik yayınlama gibi dış işlemler otomatik yapılmaz; insan onayı gerekir.</div>
 <footer>Veriler bu cihazın tarayıcısında saklanır · AUTONOMOUS AI CORP</footer>
 </main>
@@ -114,6 +130,17 @@ document.getElementById("marketingBtn").addEventListener("click",()=>{
  const product=document.getElementById("marketProduct").value.trim(),audience=document.getElementById("marketAudience").value.trim(),benefit=document.getElementById("marketBenefit").value.trim(),out=document.getElementById("marketingReport");
  if(!product||!audience||!benefit){out.textContent="Ürün, hedef kitle ve ürünün faydası alanlarını doldur.";return;}
  out.textContent=["PAZARLAMA TASLAĞI","Ürün: "+product,"Hedef kitle: "+audience,"Ana fayda: "+benefit,"","ÖRNEK TANITIM METNİ","İçeriklerini planlamak artık daha kolay. "+product+", özellikle "+benefit+" sorununu yaşayan "+audience+" için bu süreci daha düzenli hâle getirmeye yardımcı olur.","","7 GÜNLÜK PAYLAŞIM PLANI","1. gün: Hedef kitlenin yaşadığı sorunu anlat.","2. gün: Bu soruna yönelik pratik bir ipucu paylaş.","3. gün: Ürünün nasıl çalıştığını gösteren örnek hazırla.","4. gün: Sık sorulan bir soruyu yanıtla.","5. gün: Ürünün faydasını kısa bir örnekle açıkla.","6. gün: Geri bildirim iste; kişisel bilgi toplama.","7. gün: Gelen geri bildirimleri değerlendir ve sonraki haftayı planla.","","YAYIN ÖNCESİ KONTROL","• İddialar doğru ve kanıtlanabilir mi?","• Ürün gerçekten anlatılan faydayı sağlıyor mu?","• Telifli görsel veya müzik izinsiz kullanılmıyor mu?","• Paylaşım için insan onayı alındı mı?","","Not: Bu içerik kural tabanlı örnek taslaktır; gerçek pazar analizi veya otomatik yayın değildir."].join("\n");
+});
+
+
+document.getElementById("financeBtn").addEventListener("click",()=>{
+ const ids=["financeHosting","financeTools","financeOther","financeRevenue"];
+ const vals=ids.map(id=>Number(document.getElementById(id).value));
+ const out=document.getElementById("financeReport");
+ if(vals.some(v=>!Number.isFinite(v)||v<0)){out.textContent="Lütfen sıfır veya daha büyük geçerli tutarlar gir.";return;}
+ const [hosting,tools,other,revenue]=vals,total=hosting+tools+other,balance=revenue-total;
+ const tl=n=>n.toLocaleString("tr-TR",{maximumFractionDigits:2})+" TL";
+ out.textContent=["ÖRNEK AYLIK BÜTÇE","Barındırma / alan adı: "+tl(hosting),"Araçlar: "+tl(tools),"Diğer giderler: "+tl(other),"TOPLAM TAHMİNİ GİDER: "+tl(total),"Varsayımsal gelir: "+tl(revenue),"Tahmini fark: "+tl(balance),"",balance>0?"Senaryo: Girilen varsayımlarda gelir giderlerden yüksek. Bu, gerçek gelir beklentisi veya garanti değildir.":balance<0?"Senaryo: Girilen varsayımlarda giderler gelirden yüksek. Ücretsiz seçenekleri değerlendirmek faydalı olabilir.":"Senaryo: Girilen varsayımlarda gelir ve gider eşit.","NOT: Bu hesap yalnızca eğitim amaçlıdır; vergi, komisyon, iade ve diğer masrafları içermez."].join("\n");
 });
 
 render();
