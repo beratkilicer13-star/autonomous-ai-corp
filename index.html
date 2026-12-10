@@ -61,13 +61,13 @@ button{border:1px solid #38577e;background:#1a3454;color:#eaf3ff;border-radius:1
 <input id="marketProduct" placeholder="Örn. Dijital içerik planlayıcı" style="display:block;width:100%;margin:6px 0 12px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b1423;color:var(--text)">
 <label class="small" for="marketAudience">Hedef kitle</label>
 <input id="marketAudience" placeholder="Örn. küçük içerik üreticileri" style="display:block;width:100%;margin:6px 0 12px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b1423;color:var(--text)">
-<label class="small" for="marketBenefit">Ürünün en önemli faydası</label>
-<textarea id="marketBenefit" rows="2" placeholder="Örn. fikirleri ve paylaşım takvimini tek yerde toplar" style="display:block;width:100%;margin:6px 0 12px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b1423;color:var(--text);font:inherit"></textarea>
+<label class="small" for="marketBenefit">Hedef kitlenin yaşadığı sorun veya ihtiyaç</label>
+<textarea id="marketBenefit" rows="2" placeholder="Örn. içerik fikirlerini ve paylaşım zamanlarını düzenleyememek" style="display:block;width:100%;margin:6px 0 12px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b1423;color:var(--text);font:inherit"></textarea>
 <button id="marketingBtn">Pazarlama planı oluştur</button>
 <div class="report" id="marketingReport" aria-live="polite">Pazarlama planı henüz oluşturulmadı.</div>
 <div class="small">Bu araç örnek metin ve plan hazırlar; sosyal medyada otomatik paylaşım yapmaz, kimseye mesaj göndermez.</div>
 </section>
-\n<div class="note"><strong>Şeffaflık:</strong> Bu panel şu anda kural tabanlı bir CEO yardımcı prototipidir; kendi başına düşünen veya internette araştırma yapan bir AI değildir. Görevler bu tarayıcıda saklanır. Para harcama, hesap açma, mesaj gönderme ve içerik yayınlama gibi dış işlemler otomatik yapılmaz; insan onayı gerekir.</div>
+<div class="note"><strong>Şeffaflık:</strong> Bu panel şu anda kural tabanlı bir CEO yardımcı prototipidir; kendi başına düşünen veya internette araştırma yapan bir AI değildir. Görevler bu tarayıcıda saklanır. Para harcama, hesap açma, mesaj gönderme ve içerik yayınlama gibi dış işlemler otomatik yapılmaz; insan onayı gerekir.</div>
 <footer>Veriler bu cihazın tarayıcısında saklanır · AUTONOMOUS AI CORP</footer>
 </main>
 <script>
@@ -113,7 +113,7 @@ document.getElementById("productBtn").addEventListener("click",()=>{
 document.getElementById("marketingBtn").addEventListener("click",()=>{
  const product=document.getElementById("marketProduct").value.trim(),audience=document.getElementById("marketAudience").value.trim(),benefit=document.getElementById("marketBenefit").value.trim(),out=document.getElementById("marketingReport");
  if(!product||!audience||!benefit){out.textContent="Ürün, hedef kitle ve ürünün faydası alanlarını doldur.";return;}
- out.textContent=["PAZARLAMA TASLAĞI","Ürün: "+product,"Hedef kitle: "+audience,"Ana fayda: "+benefit,"","ÖRNEK TANITIM METNİ","İçeriklerini planlamak artık daha kolay. "+product+" ile "+benefit+". "+audience+" için sade bir başlangıç çözümü.","","7 GÜNLÜK PAYLAŞIM PLANI","1. gün: Hedef kitlenin yaşadığı sorunu anlat.","2. gün: Bu soruna yönelik pratik bir ipucu paylaş.","3. gün: Ürünün nasıl çalıştığını gösteren örnek hazırla.","4. gün: Sık sorulan bir soruyu yanıtla.","5. gün: Ürünün faydasını kısa bir örnekle açıkla.","6. gün: Geri bildirim iste; kişisel bilgi toplama.","7. gün: Gelen geri bildirimleri değerlendir ve sonraki haftayı planla.","","YAYIN ÖNCESİ KONTROL","• İddialar doğru ve kanıtlanabilir mi?","• Ürün gerçekten anlatılan faydayı sağlıyor mu?","• Telifli görsel veya müzik izinsiz kullanılmıyor mu?","• Paylaşım için insan onayı alındı mı?","","Not: Bu içerik kural tabanlı örnek taslaktır; gerçek pazar analizi veya otomatik yayın değildir."].join("\\n");
+ out.textContent=["PAZARLAMA TASLAĞI","Ürün: "+product,"Hedef kitle: "+audience,"Ana fayda: "+benefit,"","ÖRNEK TANITIM METNİ","İçeriklerini planlamak artık daha kolay. "+product+", özellikle "+benefit+" sorununu yaşayan "+audience+" için bu süreci daha düzenli hâle getirmeye yardımcı olur.","","7 GÜNLÜK PAYLAŞIM PLANI","1. gün: Hedef kitlenin yaşadığı sorunu anlat.","2. gün: Bu soruna yönelik pratik bir ipucu paylaş.","3. gün: Ürünün nasıl çalıştığını gösteren örnek hazırla.","4. gün: Sık sorulan bir soruyu yanıtla.","5. gün: Ürünün faydasını kısa bir örnekle açıkla.","6. gün: Geri bildirim iste; kişisel bilgi toplama.","7. gün: Gelen geri bildirimleri değerlendir ve sonraki haftayı planla.","","YAYIN ÖNCESİ KONTROL","• İddialar doğru ve kanıtlanabilir mi?","• Ürün gerçekten anlatılan faydayı sağlıyor mu?","• Telifli görsel veya müzik izinsiz kullanılmıyor mu?","• Paylaşım için insan onayı alındı mı?","","Not: Bu içerik kural tabanlı örnek taslaktır; gerçek pazar analizi veya otomatik yayın değildir."].join("\n");
 });
 
 render();
