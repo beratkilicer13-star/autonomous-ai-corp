@@ -58,3 +58,16 @@ No income or profit is guaranteed.
 This repository is source code, not a running 24/7 service. Free hosting and
 notebook services may sleep, impose quotas, or stop workloads. Continuous hosting
 cannot be promised at zero cost.
+
+
+## Android telefondan web paneli
+
+Mobil tarayıcıda çalışan statik panel `docs/index.html` dosyasındadır. GitHub Pages ile yayınlamak için:
+
+1. Depoda **Settings** bölümünü aç.
+2. **Pages** sayfasına gir.
+3. **Build and deployment** altında **Deploy from a branch** seç.
+4. Branch olarak `main`, klasör olarak `/docs` seçip **Save** düğmesine bas.
+5. Yayınlama tamamlandığında GitHub Pages sayfasında verilen adresi Android Chrome'da aç.
+
+Bu panel tarayıcıdaki yerel depolamayı kullanır; görev durumları yalnızca o cihaz/tarayıcıda saklanır. Şu an gerçek bir bulut veritabanı veya otomatik çalışan AI ajanı değildir. Yayınlama ayarını repo sahibi yapmalıdır.
