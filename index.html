@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>AUTONOMOUS AI CORP</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131e30;--line:#26364e;--muted:#9aabc2;--text:#edf4ff;--blue:#62a5ff;--green:#65d6a0}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101d32,#080d17 60%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{width:min(900px,100%);margin:auto;padding:22px 16px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-size:12px;letter-spacing:2px;color:var(--blue);font-weight:800}.status{font-size:12px;color:var(--green);border:1px solid #285944;padding:6px 10px;border-radius:99px}
+h1{font-size:clamp(27px,7vw,42px);line-height:1.08;margin:24px 0 8px}p{color:var(--muted);line-height:1.55}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+.card{background:rgba(19,30,48,.94);border:1px solid var(--line);border-radius:16px;padding:16px}.metric{font-size:27px;font-weight:800}.small{font-size:12px;color:var(--muted)}
+h2{font-size:18px;margin:0 0 12px}.task{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task strong{display:block;font-size:14px}.task span{font-size:12px;color:var(--muted)}
+button{border:1px solid #38577e;background:#1a3454;color:#eaf3ff;border-radius:10px;padding:9px 12px;font-weight:650;cursor:pointer}button:disabled{opacity:.55}.done{color:var(--green)!important}
+.note{font-size:12px;border-left:3px solid var(--blue);padding:10px 12px;background:#111e31;border-radius:0 10px 10px 0;margin-top:18px}
+footer{margin-top:25px;color:#71839c;font-size:11px;text-align:center}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr}.grid .card:last-child{grid-column:1/-1}.task{align-items:flex-start}.task button{white-space:nowrap}}
+</style>
+</head>
+<body><main>
+<div class="top"><div class="brand">AUTONOMOUS AI CORP</div><div class="status">● MOBİL PANEL</div></div>
+<h1>Şirket kontrol merkezi</h1>
+<p>Telefonundan görevlerini takip et, öncelikleri gör ve ilerlemeyi kaydet.</p>
+<div class="grid">
+ <div class="card"><div class="small">TOPLAM GÖREV</div><div class="metric" id="total">4</div></div>
+ <div class="card"><div class="small">TAMAMLANAN</div><div class="metric" id="completed">0</div></div>
+ <div class="card"><div class="small">İLERLEME</div><div class="metric" id="progress">0%</div></div>
+</div>
+<section class="card"><h2>CEO görev listesi</h2><div id="tasks"></div></section>
+<section class="card" style="margin-top:14px"><h2>İlk iş fırsatı</h2><strong>Dijital içerik planlayıcı</strong><p>İçerik üreticilerinin haftalık paylaşım fikirlerini ve yayın takvimini düzenleyen indirilebilir bir şablon. Önce ücretsiz örnek hazırlanır; talep gerçek kişilerden geri bildirim alınarak doğrulanır.</p><div class="small">Maliyet hedefi: 0 TL · Durum: Fikir aşaması</div></section>
+<div class="note"><strong>Şeffaflık:</strong> Bu sürüm mobil web panelidir. Görev işaretlemeleri bu tarayıcıda saklanır. Henüz kendi kendine internette araştırma yapan veya otomatik iş yürüten bir AI değildir. Harcama, hesap açma ve dışarıya mesaj gönderme gibi işlemler otomatik yapılmaz.</div>
+<footer>Veriler bu cihazın tarayıcısında saklanır · AUTONOMOUS AI CORP</footer>
+</main>
+<script>
+const tasks=[
+{id:"research",title:"Hedef kitleyi ve ihtiyacı doğrula",detail:"İlk ürün fikrini gerçek geri bildirimle kontrol et."},
+{id:"sample",title:"Ücretsiz örnek şablon hazırla",detail:"İçerik takviminin ilk taslağını oluştur."},
+{id:"review",title:"Ürünü gözden geçir",detail:"Kullanışlılık ve açıklık kontrolü yap."},
+{id:"report",title:"CEO ilerleme raporu oluştur",detail:"Tamamlanan işleri ve sonraki adımı özetle."}
+];
+const key="autonomous-ai-corp-completed-v1";
+function completed(){try{return JSON.parse(localStorage.getItem(key)||"[]")}catch{return []}}
+function render(){const done=completed();document.getElementById("total").textContent=tasks.length;document.getElementById("completed").textContent=done.length;document.getElementById("progress").textContent=Math.round(done.length/tasks.length*100)+"%";
+document.getElementById("tasks").innerHTML=tasks.map(t=>{const yes=done.includes(t.id);return '<div class="task"><div><strong class="'+(yes?"done":"")+'">'+(yes?"✓ ":"")+t.title+'</strong><span>'+t.detail+'</span></div><button data-id="'+t.id+'" '+(yes?"disabled":"")+'>'+(yes?"Tamamlandı":"Tamamla")+'</button></div>'}).join("");
+document.querySelectorAll("button[data-id]").forEach(b=>b.addEventListener("click",()=>{const next=completed();if(!next.includes(b.dataset.id))next.push(b.dataset.id);localStorage.setItem(key,JSON.stringify(next));render()}))}
+render();
+</script></body></html>
