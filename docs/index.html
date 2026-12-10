@@ -200,7 +200,7 @@ document.getElementById("opReportBtn").addEventListener("click",()=>{
  if(open.length){lines.push("SONRAKİ ÖNCELİKLER:");open.sort((a,b)=>({Yüksek:0,Orta:1,Düşük:2}[a.priority]-({Yüksek:0,Orta:1,Düşük:2}[b.priority]))).forEach((x,i)=>lines.push((i+1)+". ["+x.priority+"] "+x.title+" — "+x.owner));}
  else lines.push("Açık görev yok. Yeni hedef belirlenebilir.");
  lines.push("NOT: Rapor yalnızca bu tarayıcıya kaydedilen görevleri özetler.");
- document.getElementById("opReport").textContent=lines.join("\\n");
+ document.getElementById("opReport").textContent=lines.join("\n");
 });
 opRender();
 
