@@ -109,5 +109,12 @@ document.getElementById("productBtn").addEventListener("click",()=>{
  out.textContent=["ÜRÜN TASARIM BRİFİ","Ürün: "+idea,"Hedef kullanıcı: "+user,"Çözülen sorun: "+problem,"","İLK SÜRÜM (MVP)","• Tek bir temel işi iyi yapan sade bir sürüm.","• Telefon ekranında kolay kullanılabilen tasarım.","• Kullanıcı verisini gereksiz yere toplamayan yapı.","","GELİŞTİRME GÖREVLERİ","1. Kullanıcının en önemli üç ihtiyacını yaz.","2. Basit bir taslak hazırla.","3. Örnek içerikle temel akışı dene.","4. Hataları ve kafa karıştıran noktaları düzelt.","5. Gönüllü kullanıcılardan geri bildirim al.","","KALİTE KONTROLÜ","• Mobil ekranda okunaklı mı?","• İlk kez kullanan ne yapacağını anlıyor mu?","• Gereksiz kişisel veri toplamadan çalışıyor mu?","• Ücretsiz ve güvenli biçimde test edilebiliyor mu?","","KARAR: Önce ücretsiz prototip oluştur. Talep doğrulanmadan satış vaadi verme.","Not: Bu plan kural tabanlıdır; gerçek AI değerlendirmesi değildir."].join("\n");
 });
 
+
+document.getElementById("marketingBtn").addEventListener("click",()=>{
+ const product=document.getElementById("marketProduct").value.trim(),audience=document.getElementById("marketAudience").value.trim(),benefit=document.getElementById("marketBenefit").value.trim(),out=document.getElementById("marketingReport");
+ if(!product||!audience||!benefit){out.textContent="Ürün, hedef kitle ve ürünün faydası alanlarını doldur.";return;}
+ out.textContent=["PAZARLAMA TASLAĞI","Ürün: "+product,"Hedef kitle: "+audience,"Ana fayda: "+benefit,"","ÖRNEK TANITIM METNİ","İçeriklerini planlamak artık daha kolay. "+product+" ile "+benefit+". "+audience+" için sade bir başlangıç çözümü.","","7 GÜNLÜK PAYLAŞIM PLANI","1. gün: Hedef kitlenin yaşadığı sorunu anlat.","2. gün: Bu soruna yönelik pratik bir ipucu paylaş.","3. gün: Ürünün nasıl çalıştığını gösteren örnek hazırla.","4. gün: Sık sorulan bir soruyu yanıtla.","5. gün: Ürünün faydasını kısa bir örnekle açıkla.","6. gün: Geri bildirim iste; kişisel bilgi toplama.","7. gün: Gelen geri bildirimleri değerlendir ve sonraki haftayı planla.","","YAYIN ÖNCESİ KONTROL","• İddialar doğru ve kanıtlanabilir mi?","• Ürün gerçekten anlatılan faydayı sağlıyor mu?","• Telifli görsel veya müzik izinsiz kullanılmıyor mu?","• Paylaşım için insan onayı alındı mı?","","Not: Bu içerik kural tabanlı örnek taslaktır; gerçek pazar analizi veya otomatik yayın değildir."].join("\\n");
+});
+
 render();
 </script></body></html>
