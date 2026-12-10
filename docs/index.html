@@ -18,6 +18,15 @@ button{border:1px solid #38577e;background:#1a3454;color:#eaf3ff;border-radius:1
 <body><main>
 <div class="top"><div class="brand">AUTONOMOUS AI CORP</div><div class="status">● CEO DESTEK PANELİ</div></div>
 <h1>Şirket kontrol merkezi</h1><p>CEO görevleri önceliklendirir, ilerlemeyi izler ve bir sonraki adımı önerir.</p>
+
+<section class="card" id="companyLaunch" style="margin-top:14px;border-color:#38577e">
+<h2>Şirketi Çalıştır · Otomatik başlangıç</h2>
+<p>Tek dokunuşla yöneticilerin başlangıç planlarını doldurur, örnek içerik takvimi ve operasyon görevleri oluşturur. Senin tek tek alan doldurman gerekmez.</p>
+<button id="runCompanyBtn" style="width:100%;padding:14px;font-size:16px">ŞİRKETİ ÇALIŞTIR</button>
+<div class="report" id="companyRunReport" aria-live="polite">Şirket henüz çalıştırılmadı. Başlatınca örnek planlar otomatik hazırlanır.</div>
+<div class="small">Önemli: Bu, tarayıcıda çalışan otomatik bir demo akışıdır; gerçek AI düşünmesi, canlı internet araştırması, müşteri iletişimi veya otomatik yayın yapmaz. Dış işlemler için insan onayı gerekir.</div>
+</section>
+
 <div class="grid">
 <div class="card"><div class="small">TOPLAM GÖREV</div><div class="metric" id="total">5</div></div>
 <div class="card"><div class="small">TAMAMLANAN</div><div class="metric" id="completed">0</div></div>
@@ -258,6 +267,58 @@ document.getElementById("opReportBtn").addEventListener("click",()=>{
  document.getElementById("opReport").textContent=lines.join("\n");
 });
 opRender();
+
+
+document.getElementById("runCompanyBtn").addEventListener("click",()=>{
+ const idea="Dijital içerik planlayıcı";
+ const audience="YouTube Shorts ve Instagram içerik üreticileri";
+ const problem="Düzenli içerik fikri bulmakta ve paylaşım takvimi oluşturmakta zorlanıyorlar.";
+ document.getElementById("idea").value=idea;
+ document.getElementById("customer").value=audience;
+ document.getElementById("problem").value=problem;
+ document.getElementById("researchBtn").click();
+ document.getElementById("productIdea").value=idea;
+ document.getElementById("productUser").value=audience;
+ document.getElementById("productProblem").value=problem;
+ document.getElementById("productBtn").click();
+ document.getElementById("marketProduct").value=idea;
+ document.getElementById("marketAudience").value=audience;
+ document.getElementById("marketBenefit").value="İçerik fikirlerini ve paylaşım zamanlarını tek yerde düzenlemek.";
+ document.getElementById("marketingBtn").click();
+ const today=new Date();
+ const dateAt=n=>{const d=new Date(today);d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+ const examples=[
+  {title:"Yeni başlayanlar için 3 kısa video fikri",platform:"YouTube Shorts",date:dateAt(1),status:"Fikir"},
+  {title:"Haftalık içerik planı nasıl hazırlanır?",platform:"Instagram Reels",date:dateAt(3),status:"Fikir"},
+  {title:"İçerik üretirken yapılan 3 planlama hatası",platform:"Her ikisi",date:dateAt(5),status:"Fikir"}
+ ];
+ const planned=plannerLoad();
+ examples.forEach(x=>{if(!planned.some(p=>p.title===x.title))planned.push(x)});
+ plannerSave(planned);plannerRender();
+ const tasks=[
+  {title:"Hedef kullanıcıların en önemli üç ihtiyacını doğrula",owner:"Araştırma",priority:"Yüksek"},
+  {title:"Üç ücretsiz alternatifin özelliklerini karşılaştır",owner:"Araştırma",priority:"Yüksek"},
+  {title:"Telefon ekranında ilk planlayıcı taslağını test et",owner:"Ürün",priority:"Yüksek"},
+  {title:"Örnek içeriklerin takvim akışını kontrol et",owner:"Ürün",priority:"Orta"},
+  {title:"Gönüllü test geri bildirimlerini değerlendir",owner:"CEO",priority:"Orta"}
+ ];
+ const current=opLoad();
+ tasks.forEach(t=>{if(!current.some(x=>x.title===t.title))current.push({...t,done:false})});
+ opSave(current);opRender();
+ document.getElementById("companyRunReport").textContent=[
+  "ŞİRKET BAŞLANGIÇ AKIŞI TAMAMLANDI",
+  "✓ Araştırma planı otomatik dolduruldu.",
+  "✓ Ürün tasarım brifi oluşturuldu.",
+  "✓ Pazarlama taslağı oluşturuldu.",
+  "✓ Üç örnek içerik takvime eklendi.",
+  "✓ Beş operasyon görevi oluşturuldu.",
+  "",
+  "SENİN YAPMAN GEREKEN:",
+  "Operasyon listesindeki işleri sırayla incele. Gerçek kullanıcı geri bildirimi ve dış araştırma henüz yapılmadı.",
+  "",
+  "Not: Bunlar kural tabanlı başlangıç çıktılarıdır; gerçek AI analizi veya tamamlanmış işler değildir."
+ ].join("\n");
+});
 
 render();
 </script></body></html>
