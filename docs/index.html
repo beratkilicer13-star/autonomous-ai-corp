@@ -39,7 +39,21 @@ button{border:1px solid #38577e;background:#1a3454;color:#eaf3ff;border-radius:1
 <button id="researchBtn">Araştırma planı oluştur</button>
 <div class="report" id="researchReport" aria-live="polite">Henüz değerlendirme yapılmadı.</div>
 <div class="small">Şeffaflık: Bu araç canlı internet taraması veya gerçek bir yapay zekâ çağrısı yapmaz. Girilen bilgilere göre yerel bir araştırma planı hazırlar.</div>
-</section>\n<div class="note"><strong>Şeffaflık:</strong> Bu panel şu anda kural tabanlı bir CEO yardımcı prototipidir; kendi başına düşünen veya internette araştırma yapan bir AI değildir. Görevler bu tarayıcıda saklanır. Para harcama, hesap açma, mesaj gönderme ve içerik yayınlama gibi dış işlemler otomatik yapılmaz; insan onayı gerekir.</div>
+</section>\n
+<section class="card" style="margin-top:14px">
+<h2>AI Ürün Yöneticisi · Ürün tasarım stüdyosu</h2>
+<p>Araştırma fikrinden ilk ürün taslağını çıkar. Alanları doldurup ürün planını oluştur.</p>
+<label class="small" for="productIdea">Ürün fikri</label>
+<input id="productIdea" placeholder="Örn. haftalık içerik planlayıcı" style="display:block;width:100%;margin:6px 0 12px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b1423;color:var(--text)">
+<label class="small" for="productUser">Ürünü kim kullanacak?</label>
+<input id="productUser" placeholder="Örn. yeni başlayan içerik üreticileri" style="display:block;width:100%;margin:6px 0 12px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b1423;color:var(--text)">
+<label class="small" for="productProblem">Ürünün çözeceği sorun</label>
+<textarea id="productProblem" rows="2" placeholder="Örn. paylaşım fikirlerini düzenleyememek" style="display:block;width:100%;margin:6px 0 12px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b1423;color:var(--text);font:inherit"></textarea>
+<button id="productBtn">Ürün planını oluştur</button>
+<div class="report" id="productReport" aria-live="polite">Ürün planı henüz oluşturulmadı.</div>
+<div class="small">Bu sürüm ürün gereksinimleri ve görev taslağı üretir; dosya satmaz, yayınlamaz veya müşteriyle iletişime geçmez.</div>
+</section>
+<div class="note"><strong>Şeffaflık:</strong> Bu panel şu anda kural tabanlı bir CEO yardımcı prototipidir; kendi başına düşünen veya internette araştırma yapan bir AI değildir. Görevler bu tarayıcıda saklanır. Para harcama, hesap açma, mesaj gönderme ve içerik yayınlama gibi dış işlemler otomatik yapılmaz; insan onayı gerekir.</div>
 <footer>Veriler bu cihazın tarayıcısında saklanır · AUTONOMOUS AI CORP</footer>
 </main>
 <script>
@@ -69,5 +83,17 @@ document.getElementById("reportBtn").addEventListener("click",()=>{
  const lines=["AUTONOMOUS AI CORP — CEO DURUM RAPORU","Tamamlanan görev: "+done.length+"/"+tasks.length,"İlerleme: "+Math.round(done.length/tasks.length*100)+"%","", "SONRAKİ ÖNCELİK:",next?next.title+" — "+next.detail:"Başlangıç görevleri tamamlandı; geri bildirimleri değerlendir ve yeni hedef belirle.","","GÜVENLİK SINIRI: Dış işlemler, harcamalar ve yayınlar insan onayı olmadan yapılmaz.","NOT: Bu rapor mevcut görev işaretlemelerine göre kural tabanlı oluşturulmuştur; canlı pazar araştırması veya gerçek AI analizi değildir."];
  document.getElementById("report").textContent=lines.join("\n");
 });
+
+document.getElementById("researchBtn").addEventListener("click",()=>{
+ const idea=document.getElementById("idea").value.trim(),customer=document.getElementById("customer").value.trim(),problem=document.getElementById("problem").value.trim(),out=document.getElementById("researchReport");
+ if(!idea||!customer||!problem){out.textContent="Fikir, hedef müşteri ve çözülen sorun alanlarını doldur.";return;}
+ out.textContent=["ARAŞTIRMACI ÖN DEĞERLENDİRMESİ","Fikir: "+idea,"Hedef müşteri: "+customer,"Sorun: "+problem,"","DOĞRULAMA ADIMLARI","1. Hedef kullanıcılarla konuş ve sorunun gerçek olup olmadığını öğren.","2. En az üç benzer ücretsiz çözümü karşılaştır.","3. Ürünün en küçük ücretsiz örneğini hazırla.","4. Kullanıcılardan geri bildirim al ve bulguları kaydet.","5. Talep doğrulanmadan para harcama.","","Karar: Talep henüz doğrulanmadı. Bu bir canlı internet araştırması değildir."].join("\n");
+});
+document.getElementById("productBtn").addEventListener("click",()=>{
+ const idea=document.getElementById("productIdea").value.trim(),user=document.getElementById("productUser").value.trim(),problem=document.getElementById("productProblem").value.trim(),out=document.getElementById("productReport");
+ if(!idea||!user||!problem){out.textContent="Ürün fikri, hedef kullanıcı ve çözülecek sorun alanlarını doldur.";return;}
+ out.textContent=["ÜRÜN TASARIM BRİFİ","Ürün: "+idea,"Hedef kullanıcı: "+user,"Çözülen sorun: "+problem,"","İLK SÜRÜM (MVP)","• Tek bir temel işi iyi yapan sade bir sürüm.","• Telefon ekranında kolay kullanılabilen tasarım.","• Kullanıcı verisini gereksiz yere toplamayan yapı.","","GELİŞTİRME GÖREVLERİ","1. Kullanıcının en önemli üç ihtiyacını yaz.","2. Basit bir taslak hazırla.","3. Örnek içerikle temel akışı dene.","4. Hataları ve kafa karıştıran noktaları düzelt.","5. Gönüllü kullanıcılardan geri bildirim al.","","KALİTE KONTROLÜ","• Mobil ekranda okunaklı mı?","• İlk kez kullanan ne yapacağını anlıyor mu?","• Gereksiz kişisel veri toplamadan çalışıyor mu?","• Ücretsiz ve güvenli biçimde test edilebiliyor mu?","","KARAR: Önce ücretsiz prototip oluştur. Talep doğrulanmadan satış vaadi verme.","Not: Bu plan kural tabanlıdır; gerçek AI değerlendirmesi değildir."].join("\n");
+});
+
 render();
 </script></body></html>
