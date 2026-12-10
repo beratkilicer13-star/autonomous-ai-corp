@@ -26,7 +26,20 @@ button{border:1px solid #38577e;background:#1a3454;color:#eaf3ff;border-radius:1
 <section class="card"><h2>CEO'nun öncelikli görevleri</h2><div id="tasks"></div></section>
 <section class="card" style="margin-top:14px"><h2>CEO karar merkezi</h2><p id="nextAction">Önce hedef müşteriyi ve ihtiyacını doğrula.</p><button id="reportBtn">Güncel CEO raporunu oluştur</button><div class="report" id="report" aria-live="polite">Rapor henüz oluşturulmadı.</div></section>
 <section class="card" style="margin-top:14px"><h2>İlk iş fırsatı</h2><strong>Dijital içerik planlayıcı</strong><p>İçerik üreticilerinin haftalık paylaşım fikirlerini ve yayın takvimini düzenleyen indirilebilir bir şablon. Önce ücretsiz örnek hazırlanır; talep geri bildirimle doğrulanır.</p><div class="small">Maliyet hedefi: 0 TL · Durum: Fikir aşaması</div></section>
-<div class="note"><strong>Şeffaflık:</strong> Bu panel şu anda kural tabanlı bir CEO yardımcı prototipidir; kendi başına düşünen veya internette araştırma yapan bir AI değildir. Görevler bu tarayıcıda saklanır. Para harcama, hesap açma, mesaj gönderme ve içerik yayınlama gibi dış işlemler otomatik yapılmaz; insan onayı gerekir.</div>
+
+<section class="card" style="margin-top:14px">
+<h2>AI Araştırmacı · Fırsat değerlendirme</h2>
+<p>Bir iş fikrini gir. Araştırmacı, doğrulaman gereken noktaları ve ilk deneyini düzenlesin.</p>
+<label class="small" for="idea">İş fikri</label>
+<input id="idea" placeholder="Örn. içerik üreticileri için haftalık planlayıcı" style="display:block;width:100%;margin:6px 0 12px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b1423;color:var(--text)">
+<label class="small" for="customer">Hedef müşteri</label>
+<input id="customer" placeholder="Örn. küçük içerik üreticileri" style="display:block;width:100%;margin:6px 0 12px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b1423;color:var(--text)">
+<label class="small" for="problem">Çözdüğü sorun</label>
+<textarea id="problem" rows="3" placeholder="Müşterinin hangi işini kolaylaştırıyor?" style="display:block;width:100%;margin:6px 0 12px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b1423;color:var(--text);font:inherit"></textarea>
+<button id="researchBtn">Araştırma planı oluştur</button>
+<div class="report" id="researchReport" aria-live="polite">Henüz değerlendirme yapılmadı.</div>
+<div class="small">Şeffaflık: Bu araç canlı internet taraması veya gerçek bir yapay zekâ çağrısı yapmaz. Girilen bilgilere göre yerel bir araştırma planı hazırlar.</div>
+</section>\n<div class="note"><strong>Şeffaflık:</strong> Bu panel şu anda kural tabanlı bir CEO yardımcı prototipidir; kendi başına düşünen veya internette araştırma yapan bir AI değildir. Görevler bu tarayıcıda saklanır. Para harcama, hesap açma, mesaj gönderme ve içerik yayınlama gibi dış işlemler otomatik yapılmaz; insan onayı gerekir.</div>
 <footer>Veriler bu cihazın tarayıcısında saklanır · AUTONOMOUS AI CORP</footer>
 </main>
 <script>
