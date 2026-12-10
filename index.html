@@ -53,7 +53,21 @@ button{border:1px solid #38577e;background:#1a3454;color:#eaf3ff;border-radius:1
 <div class="report" id="productReport" aria-live="polite">Ürün planı henüz oluşturulmadı.</div>
 <div class="small">Bu sürüm ürün gereksinimleri ve görev taslağı üretir; dosya satmaz, yayınlamaz veya müşteriyle iletişime geçmez.</div>
 </section>
-<div class="note"><strong>Şeffaflık:</strong> Bu panel şu anda kural tabanlı bir CEO yardımcı prototipidir; kendi başına düşünen veya internette araştırma yapan bir AI değildir. Görevler bu tarayıcıda saklanır. Para harcama, hesap açma, mesaj gönderme ve içerik yayınlama gibi dış işlemler otomatik yapılmaz; insan onayı gerekir.</div>
+
+<section class="card" style="margin-top:14px">
+<h2>AI Pazarlama · İçerik stüdyosu</h2>
+<p>Ürünün için örnek tanıtım metni ve kısa bir paylaşım planı oluştur.</p>
+<label class="small" for="marketProduct">Tanıtılacak ürün</label>
+<input id="marketProduct" placeholder="Örn. Dijital içerik planlayıcı" style="display:block;width:100%;margin:6px 0 12px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b1423;color:var(--text)">
+<label class="small" for="marketAudience">Hedef kitle</label>
+<input id="marketAudience" placeholder="Örn. küçük içerik üreticileri" style="display:block;width:100%;margin:6px 0 12px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b1423;color:var(--text)">
+<label class="small" for="marketBenefit">Ürünün en önemli faydası</label>
+<textarea id="marketBenefit" rows="2" placeholder="Örn. fikirleri ve paylaşım takvimini tek yerde toplar" style="display:block;width:100%;margin:6px 0 12px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b1423;color:var(--text);font:inherit"></textarea>
+<button id="marketingBtn">Pazarlama planı oluştur</button>
+<div class="report" id="marketingReport" aria-live="polite">Pazarlama planı henüz oluşturulmadı.</div>
+<div class="small">Bu araç örnek metin ve plan hazırlar; sosyal medyada otomatik paylaşım yapmaz, kimseye mesaj göndermez.</div>
+</section>
+\n<div class="note"><strong>Şeffaflık:</strong> Bu panel şu anda kural tabanlı bir CEO yardımcı prototipidir; kendi başına düşünen veya internette araştırma yapan bir AI değildir. Görevler bu tarayıcıda saklanır. Para harcama, hesap açma, mesaj gönderme ve içerik yayınlama gibi dış işlemler otomatik yapılmaz; insan onayı gerekir.</div>
 <footer>Veriler bu cihazın tarayıcısında saklanır · AUTONOMOUS AI CORP</footer>
 </main>
 <script>
