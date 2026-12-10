@@ -84,6 +84,27 @@ button{border:1px solid #38577e;background:#1a3454;color:#eaf3ff;border-radius:1
 <div class="small">Bu araç yalnızca girilen rakamlarla örnek hesap yapar. Gelir garantisi, yatırım tavsiyesi veya gerçek para işlemi değildir. Herhangi bir harcama yapmadan önce bir yetişkinle değerlendirilmelidir.</div>
 </section>
 
+
+<section class="card" id="contentPlanner" style="margin-top:14px">
+<h2>Dijital İçerik Planlayıcı · Ücretsiz prototip</h2>
+<p>İçerik fikrini kaydet, yayın gününü seç ve hazırlık durumunu takip et.</p>
+<label class="small" for="plannerTitle">İçerik fikri / başlığı</label>
+<input id="plannerTitle" maxlength="120" placeholder="Örn. 3 kısa video düzenleme ipucu" style="display:block;width:100%;margin:6px 0 12px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b1423;color:var(--text)">
+<label class="small" for="plannerPlatform">Platform</label>
+<select id="plannerPlatform" style="display:block;width:100%;margin:6px 0 12px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b1423;color:var(--text)"><option>YouTube Shorts</option><option>Instagram Reels</option><option>Her ikisi</option></select>
+<label class="small" for="plannerDate">Planlanan yayın günü</label>
+<input id="plannerDate" type="date" style="display:block;width:100%;margin:6px 0 12px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b1423;color:var(--text)">
+<label class="small" for="plannerStatus">Durum</label>
+<select id="plannerStatus" style="display:block;width:100%;margin:6px 0 12px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b1423;color:var(--text)"><option>Fikir</option><option>Hazırlanıyor</option><option>Yayınlandı</option></select>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button id="plannerAdd">İçeriği takvime ekle</button><button id="plannerIdea" type="button">Örnek fikir öner</button></div>
+<div class="grid" style="grid-template-columns:repeat(2,1fr)">
+<div><div class="small">Planlanan içerik</div><div class="metric" id="plannerTotal">0</div></div>
+<div><div class="small">Yayınlanan</div><div class="metric" id="plannerPublished">0</div></div>
+</div>
+<div id="plannerList" class="report" aria-live="polite">Henüz içerik eklenmedi.</div>
+<div class="small">Gizlilik: İçerikler yalnızca bu tarayıcının yerel hafızasında saklanır. Başka cihazlara otomatik aktarılmaz. Fikir önerileri örnektir; canlı AI veya internet araştırması değildir.</div>
+</section>
+
 <section class="card" id="operationsPanel" style="margin-top:16px">
 <h2>AI Operasyon Yöneticisi · İş akışı merkezi</h2>
 <p>Şirketin günlük işlerini ekle, önceliklendir ve tamamlandıkça işaretle. Kayıtlar bu tarayıcıda saklanır.</p>
@@ -167,6 +188,40 @@ document.getElementById("financeBtn").addEventListener("click",()=>{
  out.textContent=["ÖRNEK AYLIK BÜTÇE","Barındırma / alan adı: "+tl(hosting),"Araçlar: "+tl(tools),"Diğer giderler: "+tl(other),"TOPLAM TAHMİNİ GİDER: "+tl(total),"Varsayımsal gelir: "+tl(revenue),"Tahmini fark: "+tl(balance),"",balance>0?"Senaryo: Girilen varsayımlarda gelir giderlerden yüksek. Bu, gerçek gelir beklentisi veya garanti değildir.":balance<0?"Senaryo: Girilen varsayımlarda giderler gelirden yüksek. Ücretsiz seçenekleri değerlendirmek faydalı olabilir.":"Senaryo: Girilen varsayımlarda gelir ve gider eşit.","NOT: Bu hesap yalnızca eğitim amaçlıdır; vergi, komisyon, iade ve diğer masrafları içermez."].join("\n");
 });
 
+
+
+const plannerKey="autonomous-ai-corp-content-planner-v1";
+function plannerLoad(){try{const x=JSON.parse(localStorage.getItem(plannerKey)||"[]");return Array.isArray(x)?x:[]}catch{return []}}
+function plannerSave(x){localStorage.setItem(plannerKey,JSON.stringify(x))}
+function plannerRender(){
+ const items=plannerLoad();
+ document.getElementById("plannerTotal").textContent=items.length;
+ document.getElementById("plannerPublished").textContent=items.filter(x=>x.status==="Yayınlandı").length;
+ const list=document.getElementById("plannerList");list.replaceChildren();
+ if(!items.length){list.textContent="Henüz içerik eklenmedi.";return}
+ items.forEach((item,index)=>{
+  const row=document.createElement("div");row.className="task";
+  const info=document.createElement("div");
+  const title=document.createElement("strong");title.textContent=item.title;
+  const meta=document.createElement("span");meta.textContent=item.platform+" · "+(item.date||"Tarih seçilmedi")+" · "+item.status;
+  const select=document.createElement("select");select.setAttribute("aria-label",item.title+" durumunu değiştir");
+  ["Fikir","Hazırlanıyor","Yayınlandı"].forEach(s=>{const o=document.createElement("option");o.value=s;o.textContent=s;if(s===item.status)o.selected=true;select.append(o)});
+  select.addEventListener("change",()=>{const all=plannerLoad();all[index].status=select.value;plannerSave(all);plannerRender()});
+  const remove=document.createElement("button");remove.textContent="Sil";remove.addEventListener("click",()=>{const all=plannerLoad();all.splice(index,1);plannerSave(all);plannerRender()});
+  info.append(title,meta,select);row.append(info,remove);list.append(row);
+ });
+}
+document.getElementById("plannerAdd").addEventListener("click",()=>{
+ const title=document.getElementById("plannerTitle").value.trim();
+ if(!title){document.getElementById("plannerTitle").focus();return}
+ const items=plannerLoad();items.push({title,platform:document.getElementById("plannerPlatform").value,date:document.getElementById("plannerDate").value,status:document.getElementById("plannerStatus").value});
+ plannerSave(items);document.getElementById("plannerTitle").value="";plannerRender();
+});
+document.getElementById("plannerIdea").addEventListener("click",()=>{
+ const ideas=["Yeni başlayanlar için 3 içerik üretme ipucu","Bir dakikada önce/sonra düzenleme örneği","En sık yapılan içerik planlama hatası","Takipçilerden gelen bir soruya kısa yanıt","Bir haftalık içerik hazırlama sürecim"];
+ document.getElementById("plannerTitle").value=ideas[Math.floor(Math.random()*ideas.length)];
+});
+plannerRender();
 
 const opKey="autonomous-ai-corp-operations-v1";
 function opLoad(){try{const v=JSON.parse(localStorage.getItem(opKey)||"[]");return Array.isArray(v)?v:[]}catch{return []}}
